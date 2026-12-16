@@ -1,4 +1,4 @@
-# Build BALI 1.1.1 with the included Windows .NET Framework compiler.
+# Build BALI 1.2.2 with the included Windows .NET Framework compiler.
 # Builds in dist/ and runs non-installing self-tests; it does not change
 # the current Windows cursor or launch the installer UI.
 param([switch]$SkipTests)
@@ -32,7 +32,7 @@ if (!$SkipTests) {
 $payload = Join-Path $dist 'BALI-Payload.zip'
 $payloadFiles = @('BALI.exe','BALI.ico','motion.json','README.txt') | ForEach-Object {Join-Path $dist $_}
 Compress-Archive -LiteralPath $payloadFiles -DestinationPath $payload -CompressionLevel Optimal -Force
-$setup = Join-Path $dist 'BALI-Setup-1.1.1.exe'
+$setup = Join-Path $dist 'BALI-Setup-1.2.2.exe'
 $setupArgs = @('/nologo','/target:winexe','/platform:x64','/optimize+',
   "/win32icon:$root\BALI.ico","/out:$setup","/resource:$payload,BALI.Payload.zip",
   '/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll',

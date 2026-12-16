@@ -8,7 +8,7 @@ BALI is an experimental desktop interaction project that turns the ordinary poin
 
 ## Download
 
-Check the [Releases](../../releases) page for the Windows installer. Version 1.1.1 is the latest tested build.
+Check the [Releases](../../releases) page for the Windows installer. Version 1.2.2 adds adjustable directional motion blur for the knife and air streaks to the adaptive continuous scroll engine.
 
 The installer is per-user; it does not require administrator privileges. This experimental release is unsigned. Do not bypass a Windows security block.
 
@@ -22,7 +22,8 @@ Press **Ctrl + Alt + F12** (or **Ctrl + Alt + F11** if F12 is unavailable), use 
 ## Features
 
 - Real 3D articulated blade and handles, rendered to a native Windows cursor.
-- Motion-responsive tilt, continuous varied scroll tricks, click animation and right-click folding.
+- Motion-responsive tilt, indefinite mixed scroll tricks and speed proportional to scrolling intensity, click animation and right-click folding.
+- Input intensity is measured locally; each captured trick is joined at its previous pose instead of returning to a default pose. Slow scrolls play slowly, fast scrolls accelerate, and stopping scrolls eases back to tracking.
 - Optional 2× scroll boost and air streaks.
 - Adjustable cursor size (44–96 px), response, gestures and startup preference.
 - Adaptive bitmap framing that preserves the knife at varying sizes and angles, including during zoom.
@@ -56,6 +57,8 @@ The script builds the application, validates the native cursor creation and adap
 | `Setup.cs` | Per-user installer and uninstaller |
 
 ## Validation and limitations
+
+Version 1.2.0 adds deterministic scroll-intensity tests, 80 aligned clip boundaries at maximum scale, and a continuous mixed scrolling/movement/settling test. 
 
 The 1.1.1 renderer passed 421,191 off-screen pose/size checks, including all 53 integer slider sizes and nine zoom levels, with 159 fully rendered extreme frames and native hotspot validation. The adaptive frame can enlarge when required. The extra-expanded frame was also rendered and its cursor handle verified.
 
